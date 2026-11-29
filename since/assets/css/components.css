@@ -1,0 +1,214 @@
+/* Since · 全站组件：页头、银幕（镜头模板）、播放条。 */
+
+/* ---------- 页头 ---------- */
+
+.site-head {
+  position: absolute; z-index: 20; left: 0; right: 0; top: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: calc(var(--gutter) * 0.75) var(--gutter) 0;
+  color: var(--ink);
+}
+.site-nav { display: flex; align-items: center; gap: 28px; }
+.site-nav a { font-size: 15px; font-weight: 500; text-decoration: none; }
+.site-nav a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.site-nav .book {
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+  border: 1px solid currentColor; padding: 9px 14px; border-radius: 2px;
+}
+.site-nav .book:hover { background: currentColor; text-decoration: none; }
+.site-nav .book:hover span { color: var(--paper); }
+.site-head[data-tone="screen"], .site-head[data-tone="cobalt"] { color: var(--paper); }
+.site-head:is([data-tone="screen"], [data-tone="cobalt"]) .site-nav .book:hover span { color: var(--ink); }
+
+.menu { display: none; position: relative; }
+.menu summary {
+  list-style: none; cursor: pointer;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 10px 0 10px 12px;
+}
+.menu summary::-webkit-details-marker { display: none; }
+.menu[open] summary { color: var(--signal); }
+.menu ul {
+  position: absolute; right: calc(var(--gutter) * -1); top: 100%; width: 100vw; max-width: 100vw;
+  background: var(--ink); color: var(--paper); padding: 8px var(--gutter) 20px;
+}
+.menu li a { display: block; padding: 12px 0; font-size: 22px; font-weight: 700; font-stretch: 112%; text-decoration: none; border-bottom: 1px solid var(--rule-s); }
+
+@media (max-width: 860px) {
+  .site-nav { display: none; }
+  .menu { display: block; }
+}
+
+/* ---------- 银幕 ---------- */
+
+.stage {
+  --cv-fg: var(--paper);
+  --cv-grey: var(--grey-s);
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background: var(--ink);
+  color: var(--cv-fg);
+  overflow: hidden;
+  container-type: inline-size;
+}
+.stage.framed { outline: 1px solid var(--rule-s); outline-offset: 0; }
+.stage[data-fill] { aspect-ratio: auto; }
+.cv {
+  position: absolute; left: 0; top: 0;
+  transform-origin: 0 0;
+  font-family: var(--sans);
+  color: var(--cv-fg);
+}
+.cv > * { position: absolute; inset: 0; }
+
+.cv-tag {
+  font-family: var(--mono); font-size: var(--tag, 34px); letter-spacing: 0.08em; text-transform: uppercase;
+  line-height: 1.3; font-variant-numeric: tabular-nums;
+}
+.cv-grey { color: var(--cv-grey); }
+.rule-sig { display: block; position: absolute; background: var(--signal); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* 颗粒：银幕上叠一层，像胶片；每 3 帧换一次位置 */
+.stage.grain::after {
+  content: ""; position: absolute; inset: -40px; pointer-events: none; z-index: 2;
+  background: url("../img/grain.png"); mix-blend-mode: screen; opacity: 0.55;
+  animation: grain 0.375s steps(3) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  33% { transform: translate(-17px, 11px); }
+  66% { transform: translate(13px, -19px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* NUMBER */
+.t-number .n-label { position: absolute; left: var(--m); top: var(--m); }
+.t-number .n-old {
+  position: absolute; left: var(--m); top: calc(var(--m) + var(--tag, 34px) * 1.3 + 16px);
+  font-stretch: 125%; font-weight: 800; font-size: 92px; line-height: 1; letter-spacing: -0.02em;
+  color: var(--cv-grey); visibility: hidden; transform-origin: 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.t-number .n-old.on { visibility: visible; }
+.t-number .n-old s { text-decoration-thickness: 0.08em; }
+.t-number .n-big {
+  position: absolute; left: var(--m);
+  display: inline-flex; align-items: flex-end; gap: 0.08em; white-space: nowrap;
+  font-stretch: 125%; font-weight: 900; line-height: 1; letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.t-number .n-digits { position: relative; display: inline-flex; }
+.t-number .n-col { display: inline-block; height: 0.86em; overflow: hidden; }
+.t-number .n-col.gone { display: none; }
+.t-number .n-strip { display: block; }
+.t-number .n-strip b { display: block; height: 1em; line-height: 0.86; font-weight: inherit; }
+.t-number .n-unit { font-size: 0.24em; font-weight: 800; letter-spacing: -0.01em; padding-bottom: 0.02em; }
+.t-number .n-rule { left: 0; right: 0; bottom: -0.075em; height: 0.05em; }
+.t-number .n-src { position: absolute; left: var(--m); bottom: var(--m); }
+
+/* QUOTE */
+.t-quote { display: flex; flex-direction: column; justify-content: flex-end; padding: var(--m); gap: 36px; }
+.t-quote .q-text {
+  position: relative;
+  font-stretch: 100%; font-weight: 800; line-height: 0.98; letter-spacing: -0.025em;
+}
+.t-quote .q-text.hang { text-indent: -0.4em; }
+.t-quote .ln { position: relative; display: block; white-space: nowrap; }
+.t-quote .ln + .ln { text-indent: 0; }
+.t-quote .q-rule { height: 0.065em; }
+
+/* BEFORE / AFTER */
+.t-ba { display: flex; flex-direction: column; justify-content: space-between; padding: var(--m); }
+.t-ba .ba-word {
+  display: inline-block; align-self: flex-start; white-space: nowrap;
+  font-stretch: 125%; font-weight: 800; line-height: 0.86; letter-spacing: -0.02em; text-transform: uppercase;
+}
+.t-ba .ba-rows { font-weight: 700; font-stretch: 100%; line-height: 1.16; letter-spacing: -0.01em; }
+.t-ba .ba-rows li { white-space: nowrap; }
+.t-ba .ba-rows span { position: relative; }
+.t-ba .ba-rule { left: 0; right: 0; bottom: -0.06em; height: 0.08em; }
+.t-ba.dim .ba-word { color: var(--grey-p); }
+.t-ba.dim .ba-rows { color: var(--cv-grey); }
+
+/* 画面（catfish 截图，已抖动成两色）和压在画面上的角标 */
+.cv-img { position: absolute; background-size: cover; background-position: center; image-rendering: pixelated; }
+.cv .chip { background: var(--ink); color: var(--cv-fg); padding: 0.18em 0.45em; margin-left: -0.45em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.cv-credit { position: absolute; right: var(--m); top: var(--m); text-align: right; color: var(--cv-grey); }
+.cv-credit .chip { color: var(--cv-grey); margin: 0 -0.45em 0 0; }
+.t-number.with-img .n-old { background: var(--ink); padding: 0 0.12em; margin-left: -0.12em; }
+.t-quote.with-img .q-who { position: relative; }
+.t-ba.with-img { justify-content: flex-end; gap: 40px; }
+.t-ba.on-paper { background: var(--paper); color: var(--ink); }
+.t-ba.on-paper.dim .ba-word { color: var(--ink); }
+.t-ba.on-paper.dim .ba-rows { color: var(--grey-p); }
+
+/* 没有 JS 时的静态画面：按容器宽度缩放 */
+.stage-fallback { position: absolute; inset: 0; padding: 4.5cqw; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.6cqw; }
+.stage-fallback .fb-tag { font-family: var(--mono); font-size: max(10px, 1.6cqw); letter-spacing: 0.08em; text-transform: uppercase; color: var(--cv-grey); }
+.stage-fallback .fb-num { font-stretch: 125%; font-weight: 900; font-size: 26cqw; line-height: 0.86; letter-spacing: -0.03em; }
+.stage-fallback .fb-num small { font-size: 0.24em; font-weight: 800; }
+.stage-fallback .fb-quote { font-weight: 800; font-size: 6.4cqw; line-height: 0.98; letter-spacing: -0.025em; max-width: 84%; }
+
+/* ---------- 播放条 ---------- */
+
+.playbar {
+  position: fixed; z-index: 50; left: 0; right: 0; bottom: 0;
+  height: calc(var(--bar-h) + var(--safe-b));
+  padding-bottom: var(--safe-b);
+  display: flex; align-items: stretch;
+  background: var(--ink); color: var(--paper);
+  --tick: rgba(242, 239, 232, 0.28);
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+.playbar[data-tone="paper"] { background: var(--paper); color: var(--ink); --tick: rgba(11, 12, 14, 0.25); }
+.playbar button { background: none; border: 0; cursor: pointer; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; }
+.pb-play { flex: 0 0 auto; min-width: var(--bar-h); padding: 0 14px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.pb-play[hidden] { display: none; }
+.pb-play svg { width: 12px; height: 12px; fill: currentColor; }
+.pb-play .i-pause, .playbar.playing .pb-play .i-play { display: none; }
+.playbar.playing .pb-play .i-pause { display: block; }
+.pb-play .replay { display: none; }
+.playbar.ended .pb-play .replay { display: inline; }
+.playbar.ended .pb-play svg { display: none; }
+.pb-time { flex: 0 0 auto; display: flex; align-items: center; padding: 0 16px 0 4px; white-space: nowrap; }
+.pb-time .tot { opacity: 0.55; }
+.pb-track { position: relative; flex: 1 1 auto; display: flex; margin: 0 8px; }
+.pb-track button { position: relative; flex: 1 1 0; border-left: 1px solid var(--tick); }
+.pb-track button:last-child { border-right: 1px solid var(--tick); }
+.pb-track button::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--tick); }
+.pb-track button:hover::before, .pb-track button:focus-visible::before { height: 3px; margin-top: -1px; background: currentColor; }
+.pb-track button::after {
+  content: attr(data-name); position: absolute; left: 0; bottom: calc(100% + 8px);
+  padding: 6px 8px; white-space: nowrap; pointer-events: none;
+  background: inherit; color: inherit; visibility: hidden;
+}
+.pb-track button:hover::after, .pb-track button:focus-visible::after { visibility: visible; background: var(--ink); color: var(--paper); }
+.playbar[data-tone="paper"] .pb-track button:hover::after,
+.playbar[data-tone="paper"] .pb-track button:focus-visible::after { background: var(--paper); color: var(--ink); }
+.pb-chap { position: absolute; top: 12px; bottom: 12px; width: 3px; margin-left: -1px; background: currentColor; pointer-events: none; }
+.pb-head { position: absolute; top: 9px; bottom: 9px; width: 3px; margin-left: -1px; background: var(--signal); pointer-events: none; left: 0; }
+.pb-cta { flex: 0 0 auto; display: flex; align-items: center; padding: 0 var(--gutter) 0 16px; text-decoration: none; white-space: nowrap; }
+.pb-cta:hover { color: var(--signal); }
+.pb-count { display: none; }
+.playbar.inner .pb-play { display: none; }
+.playbar.inner .pb-count { display: flex; align-items: center; padding: 0 16px 0 var(--gutter); }
+
+/* 跳镜头时的 120ms 黑场 */
+.blackout { position: fixed; inset: 0; z-index: 60; background: var(--ink); pointer-events: none; display: none; }
+.blackout.on { display: block; }
+
+@media (max-width: 640px) {
+  .playbar { font-size: 11px; letter-spacing: 0.06em; }
+  .pb-play { padding: 0 10px; }
+  .pb-time { padding: 0 8px 0 0; }
+  .pb-time .tot { display: none; }
+  .pb-track { margin: 0 4px; }
+  .pb-cta { padding: 0 var(--gutter) 0 10px; }
+  .pb-cta .long { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pb-play { display: none; }
+  .pb-time { padding-left: var(--gutter); }
+}

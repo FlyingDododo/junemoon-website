@@ -1,0 +1,49 @@
+/* Since · 设计变量。数值来自 03_视觉语言.md 和 brand-board，改这里，全站跟着变。 */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/Archivo-VF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/JetBrainsMono-VF.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+:root {
+  /* 颜色：纸面、银幕两种屏，加 signal；钴蓝只给图片和整屏章节 */
+  --paper: #F2EFE8;
+  --ink: #0B0C0E;
+  --grey-p: #5A5852;   /* 纸面上的次级字 */
+  --grey-s: #B9B5AB;   /* 银幕上的次级字 */
+  --rule-p: #D8D4CA;   /* 纸面上的细线 */
+  --rule-s: #2A2D33;   /* 银幕上的细线 */
+  --signal: #FF4A1C;   /* 意思固定是"正在放"：只做线、色块、48px 以上的大字 */
+  --cobalt: #2340FF;   /* 只用于图片双色调和整屏章节，不用在按钮、链接、小字上 */
+
+  /* 字 */
+  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  /* 三档字号：很大、正常、角标 */
+  --t-hero: clamp(3rem, 9vw, 10.5rem);       /* 首屏 */
+  --t-big: clamp(2.75rem, 6.2vw, 7.25rem);   /* 其余镜头的标题，手机不小于 44px */
+  --t-body: 18px;
+  --t-tag: 12px;
+
+  /* 版式 */
+  --gutter: clamp(16px, 3vw, 44px);
+  --bar-h: 44px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+
+  /* 时间 */
+  --cut: 120ms;
+}
+
+@media (max-width: 640px) {
+  :root { --bar-h: 40px; --t-body: 17px; }
+}
